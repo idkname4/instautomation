@@ -1,0 +1,66 @@
+{
+  "info": {
+    "name": "InstaAuto API",
+    "_postman_id": "instaauto-collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Core endpoints for InstaAuto (signup, login, instagram, content, publishing, admin)"
+  },
+  "item": [
+    {
+      "name": "Signup",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"string\"\n}"},
+        "url": {"raw": "http://localhost:8000/api/auth/signup", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api","auth","signup"]}
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/x-www-form-urlencoded"}],
+        "body": {"mode": "urlencoded", "urlencoded": [
+          {"key": "username", "value": "user@example.com"},
+          {"key": "password", "value": "string"}
+        ]},
+        "url": {"raw": "http://localhost:8000/api/auth/token", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api","auth","token"]}
+      }
+    },
+    {
+      "name": "Instagram Connect URL",
+      "request": {"method": "GET", "url": {"raw": "http://localhost:8000/api/instagram/connect", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api","instagram","connect"]}}
+    },
+    {
+      "name": "Run Analysis",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{access_token}}"}],
+        "body": {"mode": "raw", "raw": "{\n  \"account_id\": 1\n}"},
+        "url": {"raw": "http://localhost:8000/api/content/analysis/run", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api","content","analysis","run"]}
+      }
+    },
+    {
+      "name": "Generate Concept",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{access_token}}"}],
+        "body": {"mode": "raw", "raw": "{\n  \"niche\": \"fitness\",\n  \"style\": \"motivational\"\n}"},
+        "url": {"raw": "http://localhost:8000/api/content/generate/concept/1", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api","content","generate","concept","1"]}
+      }
+    },
+    {
+      "name": "Publish (queue)",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{access_token}}"}],
+        "body": {"mode": "raw", "raw": "{\n  \"job_id\": 1,\n  \"account_id\": 1,\n  \"caption\": \"My generated video\"\n}"},
+        "url": {"raw": "http://localhost:8000/api/publishing/publish", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api","publishing","publish"]}
+      }
+    },
+    {
+      "name": "Admin - List Jobs",
+      "request": {"method": "GET", "header": [{"key":"Authorization","value":"Bearer {{admin_token}}"}], "url": {"raw":"http://localhost:8000/api/admin/jobs","protocol":"http","host":["localhost"],"port":"8000","path":["api","admin","jobs"]}}
+    }
+  ]
+}
